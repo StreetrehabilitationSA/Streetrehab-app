@@ -1,0 +1,18 @@
+{
+  "volunteerId": "VOL001",
+  "fullName": "Test Client",
+  "age": 25,
+  "gender": "Male",
+  "origin": "Cape Town",
+  "currentLocation": "City Centre",
+  "homelessDuration": "6 months",
+  "primarySubstance": "Alcohol",
+  "hasFamily": "Yes",
+  "familyContacts": "Sister: 082-123-4567",
+  "physicalDescription": "Medium build, brown hair",
+  "consentPersonalInfo": true,
+  "consentPhoto": true,
+  "consentContact": true,
+  "consentMethod": "Verbal",
+  "additionalNotes": "Willing to accept help"
+}
