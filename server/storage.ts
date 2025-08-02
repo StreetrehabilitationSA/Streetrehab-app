@@ -63,10 +63,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createClient(insertClient: InsertClient): Promise<Client> {
+    // Get the volunteer's database ID from their volunteerId
+    const volunteer = await this.getVolunteerByVolunteerId(insertClient.volunteerId);
+    if (!volunteer) {
+      throw new Error(`Volunteer ${insertClient.volunteerId} not found`);
+    }
+
     const [client] = await db
       .insert(clients)
       .values({
         ...insertClient,
+        volunteerId: volunteer.id, // Use the database ID, not the string
         updatedAt: new Date(),
         syncedAt: new Date(),
       })
