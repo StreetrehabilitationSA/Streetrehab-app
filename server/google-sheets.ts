@@ -11,8 +11,8 @@ export async function initializeGoogleSheets() {
   }
 
   try {
-    // Use a fixed spreadsheet ID - you'll create this manually
-    const spreadsheetId = '1XuHOVHh1YI1TrKhH9Q2ZJZlQKqCrDQhO_vUkV8mTuv8'; // You'll replace this
+    // Use your actual spreadsheet ID
+    const spreadsheetId = '1-taEetijsoubUBHAnlWTXaNIGI1UhCEX-cLTtsUGHIw';
     
     const serviceAccountAuth = new JWT({
       email: process.env.GOOGLE_SHEETS_CLIENT_EMAIL,
