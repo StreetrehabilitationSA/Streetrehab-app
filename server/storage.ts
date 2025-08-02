@@ -1,6 +1,7 @@
 import { volunteers, clients, type Volunteer, type InsertVolunteer, type Client, type InsertClient } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, ilike, sql } from "drizzle-orm";
+import { syncClientToGoogleSheets } from "./google-sheets";
 
 export interface IStorage {
   // Volunteer methods
@@ -70,6 +71,12 @@ export class DatabaseStorage implements IStorage {
         syncedAt: new Date(),
       })
       .returning();
+    
+    // Automatically sync to Google Sheets in background
+    syncClientToGoogleSheets(client).catch(error => 
+      console.error('Background Google Sheets sync failed:', error)
+    );
+    
     return client;
   }
 

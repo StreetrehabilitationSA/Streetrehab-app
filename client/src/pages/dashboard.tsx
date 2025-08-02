@@ -9,6 +9,7 @@ import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { getOfflineRecords, clearOfflineRecords } from "@/lib/offline-storage";
 import { apiRequest } from "@/lib/queryClient";
+import { GoogleSheetsSync } from "@/components/ui/google-sheets-sync";
 
 interface DashboardProps {
   currentUser: any;
@@ -148,8 +149,8 @@ export default function Dashboard({ currentUser, onLogout }: DashboardProps) {
       </div>
 
       {/* Search & Filters */}
-      <div className="p-4 bg-white border-b border-gray-200">
-        <div className="flex space-x-2 mb-3">
+      <div className="p-4 bg-white border-b border-gray-200 space-y-3">
+        <div className="flex space-x-2">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
             <Input
@@ -164,6 +165,9 @@ export default function Dashboard({ currentUser, onLogout }: DashboardProps) {
             <Filter size={16} />
           </Button>
         </div>
+        
+        {/* Google Sheets Sync */}
+        <GoogleSheetsSync />
       </div>
 
       {/* Records List */}

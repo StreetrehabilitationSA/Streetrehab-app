@@ -6,6 +6,7 @@ import { z } from "zod";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import { syncAllClientsToGoogleSheets } from "./google-sheets";
 
 // Configure multer for photo uploads
 const upload = multer({
@@ -159,6 +160,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ synced: synced.length, total: records.length });
     } catch (error) {
       res.status(500).json({ message: "Sync failed" });
+    }
+  });
+
+  // Sync all existing data to Google Sheets
+  app.post("/api/sync-to-google-sheets", async (req, res) => {
+    try {
+      const allClients = await storage.getAllClients();
+      const syncedCount = await syncAllClientsToGoogleSheets(allClients);
+      
+      res.json({ 
+        message: "Google Sheets sync completed",
+        syncedCount,
+        totalRecords: allClients.length 
+      });
+    } catch (error) {
+      console.error("Google Sheets sync failed:", error);
+      res.status(500).json({ message: "Google Sheets sync failed" });
     }
   });
 
