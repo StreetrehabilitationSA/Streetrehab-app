@@ -15,11 +15,14 @@ export async function initializeGoogleSheets() {
     const serviceAccountAuth = new JWT({
       email: process.env.GOOGLE_SHEETS_CLIENT_EMAIL,
       key: process.env.GOOGLE_SHEETS_PRIVATE_KEY.replace(/\\n/g, '\n'),
-      scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+      scopes: [
+        'https://www.googleapis.com/auth/spreadsheets',
+        'https://www.googleapis.com/auth/drive.file'
+      ],
     });
 
     // We'll create a new spreadsheet automatically
-    const { google } = require('googleapis');
+    const { google } = await import('googleapis');
     const sheets = google.sheets({ version: 'v4', auth: serviceAccountAuth });
     
     // Check if spreadsheet already exists by searching for it
